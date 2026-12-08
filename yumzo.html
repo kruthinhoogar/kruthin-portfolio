@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yumzo · Kruthin H Hoogar</title>
+  <meta name="description" content="Make going from hungry to ordered quick, simple and a little bit fun.">
+  <meta name="theme-color" content="#0F1A14">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Climate+Crisis&family=Space+Grotesk:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+  <!-- Light switch: pull the cord to turn the bulb (and the light theme) on or off -->
+  <div class="lamp" id="lamp">
+    <div class="lamp__hang">
+      <span class="lamp__cord"></span>
+      <svg class="lamp__bulb" viewBox="0 0 64 96" aria-hidden="true">
+        <circle class="lamp__glow" cx="32" cy="58" r="30"/>
+        <rect class="lamp__cap" x="22" y="0" width="20" height="20" rx="3"/>
+        <path class="lamp__thread" d="M22,7 H42 M22,13 H42"/>
+        <path class="lamp__glass" d="M24,20 H40 C40,28 54,36 54,56 C54,74 44,86 32,86 C20,86 10,74 10,56 C10,36 24,28 24,20 Z"/>
+        <path class="lamp__filament" d="M27,22 L27,46 Q32,38 37,46 L37,22 M27,46 Q24,56 30,58 Q36,60 34,52 Q32,46 30,52"/>
+      </svg>
+    </div>
+    <button class="lamp__pull" id="lampPull" type="button" aria-pressed="false" aria-label="Pull the cord to turn the light on">
+      <span class="lamp__string"></span>
+      <span class="lamp__knob"></span>
+    </button>
+  </div>
+
+  <header class="top">
+    <a class="top__name" href="../index.html">KRUTHIN</a>
+    <span class="top__lamp" aria-hidden="true"></span>
+    <nav class="top__nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="top__name top__name--right" href="../index.html">HOOGAR</a>
+  </header>
+  <main class="case">
+    <a class="case__back" href="../index.html#work">← Back to the work</a>
+    <p class="card__meta"><span>02</span> Food app · App design · 2026</p>
+    <h1 class="heading">YUMZO</h1>
+    <p class="case__intro">A food app that makes finding and ordering a meal quick, simple and a little bit fun.</p>
+    <dl class="case__overview">
+      <div><dt>Role</dt><dd>UX/UI Designer (solo)</dd></div>
+      <div><dt>Platform</dt><dd>Mobile app</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+    </dl>
+    <ul class="case__tools" aria-label="Tools">
+      <li><strong>Figma</strong> UI design and prototype</li>
+      <li><strong>Adobe Photoshop</strong> food photo editing and background removal</li>
+      <li><strong>Adobe Illustrator</strong> Yumzo logo and icons</li>
+    </ul>
+    <section class="case__section">
+      <h2 class="case__label">Problem statement</h2>
+      <div class="case__body">
+        <p>Ordering food often feels slow and overwhelming. Menus are cluttered, customising a meal is confusing, and after paying, users are left wondering when their food will arrive.</p>
+      </div>
+    </section>
+    <section class="case__section">
+      <h2 class="case__label">Goal</h2>
+      <div class="case__body">
+        <p>Make going from hungry to ordered quick, simple and a little bit fun.</p>
+      </div>
+    </section>
+    <section class="case__section">
+      <h2 class="case__label">What I noticed</h2>
+      <div class="case__body">
+        <ul>
+          <li>Too many choices and banners on the home screen make it hard to decide.</li>
+          <li>Customising a dish (size, extras) is often hidden or confusing.</li>
+          <li>Unclear bill breakdowns make people hesitate at checkout.</li>
+          <li>Waiting without clear updates is the most stressful part of ordering.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="case__section">
+      <h2 class="case__label">The solution</h2>
+      <div class="case__body">
+        <ul class="case__named">
+          <li><strong>Friendly home screen:</strong> a personal greeting, quick search, offers and simple food categories.</li>
+          <li><strong>Product page:</strong> a large, appetising photo, ratings, and clear options for size and add-ons.</li>
+          <li><strong>Clear cart:</strong> items, quantities, coupons and a transparent bill breakdown before checkout.</li>
+          <li><strong>Live order tracking:</strong> arrival time, order stages and rider details, so users always know where their food is.</li>
+        </ul>
+      </div>
+    </section>
+    <div class="case__screens">
+      <figure><img src="../assets/yumzo-1.webp" alt="Yumzo: Home" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure><img src="../assets/yumzo-2.webp" alt="Yumzo: Product page" loading="lazy"><figcaption>Product page</figcaption></figure>
+      <figure><img src="../assets/yumzo-3.webp" alt="Yumzo: Cart" loading="lazy"><figcaption>Cart</figcaption></figure>
+      <figure><img src="../assets/yumzo-4.webp" alt="Yumzo: Live order tracking" loading="lazy"><figcaption>Live order tracking</figcaption></figure>
+    </div>
+    <section class="case__section">
+      <h2 class="case__label">Design decisions</h2>
+      <div class="case__body">
+        <ul class="case__named">
+          <li><strong>Warm, appetising palette.</strong> Deep red and cream make the food the hero and give Yumzo a cosy personality.</li>
+          <li><strong>Big food photography.</strong> People decide with their eyes first, so images lead every screen.</li>
+          <li><strong>One clear action per screen.</strong> “Add to cart”, “Checkout” and “Back to home” are always obvious.</li>
+          <li><strong>Reassurance after ordering.</strong> The tracking screen turns waiting into something clear and calm.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="case__section">
+      <h2 class="case__label">What I learned</h2>
+      <div class="case__body">
+        <p>Food apps are about emotion as much as function. Small details like the greeting, photos and progress updates shape how the experience feels. Next, I&#x27;d add reorder and favourites to make repeat orders even faster.</p>
+      </div>
+    </section>
+    <div class="case__figma">
+      <p class="case__figma-label">See the design</p>
+      <p class="case__figma-text">Every screen, component and detail of this project lives in Figma. Take a closer look.</p>
+      <a class="button" href="https://www.figma.com/design/uZ5PX0t4yK5aBE44BkiJbu/Yumzo---Product-Detail?node-id=35-190" target="_blank" rel="noopener">View in Figma ↗</a>
+    </div>
+    <p class="case__next"><a class="button button--ghost" href="../index.html#work">See more work →</a></p>
+  </main>
+  <footer class="foot">
+    <span>Designed and coded by Kruthin H Hoogar</span>
+    <span>© 2025</span>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>
