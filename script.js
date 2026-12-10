@@ -284,3 +284,30 @@
   window.addEventListener("load", place);
   if (document.fonts) document.fonts.ready.then(place);
 })();
+
+// Home page menu: light up the section you are reading (About, Work, Art, Contact) as you scroll.
+(function () {
+  const links = [...document.querySelectorAll(".top__nav[data-pin] a[href^='#']")];
+  const pairs = links
+    .map((a) => ({ a, sec: document.querySelector(a.getAttribute("href")) }))
+    .filter((p) => p.sec);
+  if (!pairs.length) return;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const line = window.innerHeight * 0.6;
+    let current = pairs[0];
+    pairs.forEach((p) => { if (p.sec.getBoundingClientRect().top <= line) current = p; });
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atEnd) current = pairs[pairs.length - 1];
+    pairs.forEach((p) => {
+      const on = p === current;
+      p.a.classList.toggle("is-active", on);
+      if (on) p.a.setAttribute("aria-current", "true"); else p.a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("load", update);
+  update();
+})();

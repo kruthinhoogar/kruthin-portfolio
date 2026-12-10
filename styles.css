@@ -129,7 +129,8 @@ body.is-intro { overflow: hidden; }
   padding: 6px 14px;
   border-radius: 999px;
 }
-.top__nav a:hover { background: var(--lime); color: var(--bg); }
+.top__nav a:hover,
+.top__nav a.is-active { background: var(--lime); color: var(--bg); }
 /* home page: the menu stays put while the page scrolls under it */
 .top__nav.is-pinned {
   position: fixed;
