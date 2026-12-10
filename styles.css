@@ -641,3 +641,29 @@ html.has-ink, html.has-ink * { cursor: none !important; }
 .art__grid, .art__col { gap: 14px; }
 .art__col:nth-child(3n+2) { margin-top: 48px; }
 .art__col:nth-child(3n) { margin-top: 18px; }
+
+/* ---------- Phone tidy-up ---------- */
+html, body { overflow-x: clip; }
+@media (max-width: 640px) {
+  .heading { font-size: clamp(40px, 12vw, 56px); }
+  .about { gap: 28px; }
+  .about__art { max-width: 170px; }
+  .row { gap: 20px; }
+  .row__art { max-width: 210px; }
+  .row:not(.row--flip) > .row__art { max-height: 260px; }
+  .yummy { max-width: 230px; }
+  .work__sub { margin-bottom: 32px; }
+  .top__nav.is-pinned { background: color-mix(in srgb, var(--bg) 94%, transparent); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+  .art__grid, .art__col { gap: 16px; }
+  .art__col:nth-child(n) { margin-top: 0; }
+  .art__col:nth-child(even) { margin-top: 22px; }
+  .art__grid img { padding: 5px; transform: translate(calc(var(--x, 0px) * 0.3), calc(var(--y, 0px) * 0.3)) rotate(calc(var(--r, 0deg) * 0.45)); }
+  .contact__hangwrap { width: 96px; }
+}
+@media (max-width: 640px) {
+  .top { gap: 8px; }
+  .top__name { font-size: clamp(16px, 5vw, 24px); white-space: nowrap; min-width: 0; }
+  .heading { font-stretch: 100%; font-size: clamp(36px, 10.5vw, 52px); overflow-wrap: anywhere; }
+  .contact { padding-left: 4px; padding-right: 4px; }
+  .foot { padding-bottom: calc(56px + env(safe-area-inset-bottom)); gap: 6px; }
+}
