@@ -84,11 +84,11 @@
   }
 
   // Give each piece its own small, fixed tilt and nudge so the wall looks hand-pinned.
-  const tilts = [-4, 3, -2, 5, -5, 2, -3, 4, 1.5, -1.5];
+  const tilts = [-7, 5, -3, 8, -6, 3, -8, 6, 2.5, -4, 7, -2];
   items.forEach((img, i) => {
     img.style.setProperty("--r", tilts[i % tilts.length] + "deg");
-    img.style.setProperty("--x", ((i * 37) % 13 - 6) + "px");
-    img.style.setProperty("--y", ((i * 23) % 9 - 4) + "px");
+    img.style.setProperty("--x", ((i * 37) % 29 - 14) + "px");
+    img.style.setProperty("--y", ((i * 23) % 21 - 10) + "px");
   });
 
   layout();

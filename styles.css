@@ -622,3 +622,22 @@ html.has-ink, html.has-ink * { cursor: none !important; }
   .contact.is-hello .contact__hang { animation: none; }
   .contact__hang, .contact__cord, .scribble path, .hello__btn, .hello__hint { transition: none; }
 }
+
+/* ---------- Calmer type on desktop ---------- */
+@media (min-width: 941px) {
+  .heading { font-size: clamp(48px, 6.4vw, 88px); }
+  .top__name { font-size: clamp(26px, 3.4vw, 48px); }
+  .about__lead { font-size: clamp(20px, 1.8vw, 26px); }
+  .about__bio, .card__desc, .card__link, .case__body { font-size: 17px; }
+  .work__sub, .contact__text, .case__figma-text { font-size: clamp(18px, 1.5vw, 21px); }
+  .card__title { font-size: clamp(26px, 2.5vw, 34px); }
+  .card__meta { font-size: 14px; }
+  .button { font-size: 17px; }
+  .case__intro { font-size: clamp(20px, 1.8vw, 24px); }
+}
+
+
+/* ---------- Messier, hand-pinned art wall ---------- */
+.art__grid, .art__col { gap: 14px; }
+.art__col:nth-child(3n+2) { margin-top: 48px; }
+.art__col:nth-child(3n) { margin-top: 18px; }
