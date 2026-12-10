@@ -585,12 +585,12 @@ html[data-theme="light"] .lamp__glow { opacity: 0.85; transform: scale(1.5); }
   .lightbox, .lightbox img { transition: none; }
 }
 
-/* ---------- Pencil cursor (mouse and trackpad only) ---------- */
-html.has-pencil, html.has-pencil * { cursor: none !important; }
-.pencil-trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
-.pencil-cursor {
-  position: fixed; left: 0; top: 0; width: 46px; height: 46px; margin: -44px 0 0 -2px;
+/* ---------- Watercolour ink cursor (mouse and trackpad only) ---------- */
+html.has-ink, html.has-ink * { cursor: none !important; }
+.ink-trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
+.ink-dot {
+  position: fixed; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 2px var(--bg);
   pointer-events: none; z-index: 9999; opacity: 0; transition: opacity .2s;
 }
-.pencil-cursor.is-on { opacity: 1; }
-.pencil-cursor .body { fill: var(--lime); }
+.ink-dot.is-on { opacity: 1; }

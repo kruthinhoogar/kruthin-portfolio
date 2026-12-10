@@ -312,28 +312,21 @@
   update();
 })();
 
-// Pencil cursor: a lime pencil whose tip draws a doodle line that fades; a click scribbles a little star.
-// Only for a mouse or trackpad; phones and tablets keep their normal touch behaviour.
+// Watercolour ink cursor: a small lime dot; moving leaves soft lime and teal blots that bleed and fade,
+// and a click drops a bigger splash. Only for a mouse or trackpad; touch screens keep their normal behaviour.
 (function () {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
-  root.classList.add("has-pencil");
+  root.classList.add("has-ink");
 
-  const pen = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  pen.setAttribute("class", "pencil-cursor");
-  pen.setAttribute("viewBox", "0 0 46 46");
-  pen.setAttribute("aria-hidden", "true");
-  pen.innerHTML =
-    '<g transform="rotate(45 23 23)">' +
-    '<rect class="body" x="17" y="-6" width="12" height="38" rx="2" stroke="#0F1A14" stroke-width="2"/>' +
-    '<rect x="17" y="-6" width="12" height="7" fill="#ECECE4" stroke="#0F1A14" stroke-width="2"/>' +
-    '<path d="M17 32 L23 46 L29 32 Z" fill="#F3D9A8" stroke="#0F1A14" stroke-width="2" stroke-linejoin="round"/>' +
-    '<path d="M21 41.5 L23 46 L25 41.5 Z" fill="#0F1A14"/></g>';
-  document.body.appendChild(pen);
+  const dot = document.createElement("div");
+  dot.className = "ink-dot";
+  dot.setAttribute("aria-hidden", "true");
+  document.body.appendChild(dot);
 
   const cv = document.createElement("canvas");
-  cv.className = "pencil-trail";
+  cv.className = "ink-trail";
   cv.setAttribute("aria-hidden", "true");
   document.body.appendChild(cv);
   const g = cv.getContext("2d");
@@ -345,58 +338,54 @@
   size();
   window.addEventListener("resize", size);
 
-  const LIFE = 1400;
-  let pts = [], mx = -100, my = -100, running = false;
+  let blots = [], mx = -100, my = -100, running = false;
 
-  function rgb() {
-    const c = getComputedStyle(root).getPropertyValue("--lime").trim() || "#B5E655";
-    const h = c.replace("#", "");
+  function hexRgb(c) {
+    const h = c.replace("#", "").trim();
     const n = parseInt(h.length === 3 ? h.split("").map((x) => x + x).join("") : h, 16);
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(",");
   }
 
   function frame() {
-    const now = performance.now();
-    pts = pts.filter((p) => now - p.t < LIFE);
+    const light = root.dataset.theme === "light";
+    const lime = hexRgb(getComputedStyle(root).getPropertyValue("--lime") || "#B5E655");
+    const teal = light ? "40,130,150" : "90,200,240";
     g.clearRect(0, 0, innerWidth, innerHeight);
-    if (pts.length) {
-      const col = rgb();
-      g.lineCap = "round"; g.lineJoin = "round";
-      for (let i = 1; i < pts.length; i++) {
-        const a = pts[i - 1], b = pts[i];
-        if (b.brk || Math.hypot(b.x - a.x, b.y - a.y) > 80) continue;
-        const life = 1 - (now - b.t) / LIFE;
-        g.strokeStyle = "rgba(" + col + "," + (life * 0.9).toFixed(3) + ")";
-        g.lineWidth = 1 + life * 1.8;
-        g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-      }
-    }
-    if (pts.length) requestAnimationFrame(frame); else running = false;
+    g.globalCompositeOperation = light ? "multiply" : "screen";
+    blots.forEach((b) => {
+      const col = b.teal ? teal : lime;
+      const gr = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      gr.addColorStop(0, "rgba(" + col + "," + b.a.toFixed(3) + ")");
+      gr.addColorStop(0.6, "rgba(" + col + "," + (b.a * 0.5).toFixed(3) + ")");
+      gr.addColorStop(1, "rgba(" + col + ",0)");
+      g.fillStyle = gr;
+      g.beginPath(); g.arc(b.x, b.y, b.r, 0, Math.PI * 2); g.fill();
+      b.r += 0.35; b.a *= 0.975;
+    });
+    blots = blots.filter((b) => b.a > 0.01);
+    if (blots.length) requestAnimationFrame(frame); else { running = false; g.clearRect(0, 0, innerWidth, innerHeight); }
   }
   function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
   window.addEventListener("mousemove", (e) => {
-    const dx = e.clientX - mx, dy = e.clientY - my;
+    const d = Math.hypot(e.clientX - mx, e.clientY - my);
     mx = e.clientX; my = e.clientY;
-    pen.style.transform = "translate(" + mx + "px," + my + "px)";
-    pen.classList.add("is-on");
-    if (!reduced && Math.hypot(dx, dy) > 2 && Math.hypot(dx, dy) < 200) {
-      pts.push({ x: mx + (Math.random() - 0.5) * 1.6, y: my + (Math.random() - 0.5) * 1.6, t: performance.now(), brk: Math.hypot(dx, dy) > 80 });
+    dot.style.transform = "translate(" + mx + "px," + my + "px)";
+    dot.classList.add("is-on");
+    if (!reduced && d > 6 && blots.length < 160) {
+      blots.push({ x: mx, y: my, r: 8 + Math.random() * 14, a: 0.35, teal: Math.random() > 0.7 });
       kick();
     }
   }, { passive: true });
 
   window.addEventListener("mousedown", () => {
     if (reduced) return;
-    const t = performance.now();
-    for (let i = 0; i <= 10; i++) {
-      const ang = (i / 10) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 9 : 22;
-      pts.push({ x: mx + Math.cos(ang) * r, y: my + Math.sin(ang) * r, t: t, brk: i === 0 });
+    for (let i = 0; i < 9; i++) {
+      blots.push({ x: mx + (Math.random() - 0.5) * 50, y: my + (Math.random() - 0.5) * 50, r: 14 + Math.random() * 30, a: 0.4, teal: i % 3 === 0 });
     }
-    pts.push({ x: mx, y: my, t: t, brk: true });
     kick();
   });
 
-  document.addEventListener("mouseleave", () => pen.classList.remove("is-on"));
-  document.addEventListener("mouseenter", () => pen.classList.add("is-on"));
+  document.addEventListener("mouseleave", () => dot.classList.remove("is-on"));
+  document.addEventListener("mouseenter", () => dot.classList.add("is-on"));
 })();
