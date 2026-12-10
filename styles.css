@@ -584,3 +584,13 @@ html[data-theme="light"] .lamp__glow { opacity: 0.85; transform: scale(1.5); }
   .art__grid > *, .art__grid img:hover { transition: none; transform: none; }
   .lightbox, .lightbox img { transition: none; }
 }
+
+/* ---------- Pencil cursor (mouse and trackpad only) ---------- */
+html.has-pencil, html.has-pencil * { cursor: none !important; }
+.pencil-trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
+.pencil-cursor {
+  position: fixed; left: 0; top: 0; width: 46px; height: 46px; margin: -44px 0 0 -2px;
+  pointer-events: none; z-index: 9999; opacity: 0; transition: opacity .2s;
+}
+.pencil-cursor.is-on { opacity: 1; }
+.pencil-cursor .body { fill: var(--lime); }
