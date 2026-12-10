@@ -389,3 +389,50 @@
   document.addEventListener("mouseleave", () => dot.classList.remove("is-on"));
   document.addEventListener("mouseenter", () => dot.classList.add("is-on"));
 })();
+
+// Playful contact: hovering "Say hello" drops the character on his rope and scribbles under the heading;
+// a click sends a paper plane flying before the email opens.
+(function () {
+  const contact = document.querySelector(".contact");
+  const zone = document.getElementById("hello");
+  if (!contact || !zone) return;
+  const btn = zone.querySelector(".hello__btn");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t;
+  const on = () => { clearTimeout(t); contact.classList.add("is-hello"); };
+  const off = () => { clearTimeout(t); t = setTimeout(() => contact.classList.remove("is-hello"), 250); };
+  zone.addEventListener("pointerenter", on);
+  zone.addEventListener("pointerleave", off);
+  btn.addEventListener("focus", on);
+  btn.addEventListener("blur", off);
+
+  // phones and tablets have no hover: play it once when the section scrolls into view
+  if (!window.matchMedia("(hover: hover)").matches && "IntersectionObserver" in window) {
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { contact.classList.add("is-hello"); } else { contact.classList.remove("is-hello"); } });
+    }, { threshold: 0.6 });
+    seen.observe(contact);
+  }
+
+  btn.addEventListener("click", () => {
+    if (reduced) return;
+    const r = btn.getBoundingClientRect();
+    const pl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    pl.setAttribute("viewBox", "0 0 40 40");
+    pl.setAttribute("class", "hello-plane");
+    pl.setAttribute("aria-hidden", "true");
+    pl.innerHTML = '<path d="M2 20 L38 4 L28 36 L20 24 Z" fill="#ECECE4" stroke="#0F1A14" stroke-width="2" stroke-linejoin="round"/><path d="M20 24 L38 4" stroke="#0F1A14" stroke-width="2"/>';
+    document.body.appendChild(pl);
+    const x0 = r.left + r.width / 2 - 21, y0 = r.top - 10, t0 = performance.now();
+    function fly(now) {
+      const k = (now - t0) / 1300;
+      if (k >= 1) { pl.remove(); return; }
+      const x = x0 + k * innerWidth * 0.55 + Math.sin(k * 9) * 30;
+      const y = y0 - k * innerHeight * 0.75;
+      pl.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (-20 + Math.cos(k * 9) * 20) + "deg)";
+      pl.style.opacity = String(1 - k * k);
+      requestAnimationFrame(fly);
+    }
+    requestAnimationFrame(fly);
+  });
+})();

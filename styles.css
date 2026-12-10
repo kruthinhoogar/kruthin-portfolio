@@ -594,3 +594,31 @@ html.has-ink, html.has-ink * { cursor: none !important; }
   pointer-events: none; z-index: 9999; opacity: 0; transition: opacity .2s;
 }
 .ink-dot.is-on { opacity: 1; }
+
+/* ---------- Playful contact: hover "Say hello" and the character drops, the heading gets a scribble ---------- */
+.contact__hangwrap { position: relative; width: clamp(90px, 10vw, 140px); margin: -40px auto 24px; }
+.contact__hangwrap .contact__hang { width: 100%; margin: 0; display: block; transform-origin: 54% 0; transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
+.contact__cord { position: absolute; left: 54%; top: 0; width: 2px; height: 56px; margin-left: -1px; background: var(--ink); opacity: .8; transform: scaleY(0); transform-origin: 50% 0; transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
+.contact.is-hello .contact__hang { transform: translateY(56px); animation: hello-sway 1.6s ease-in-out .6s infinite; }
+.contact.is-hello .contact__cord { transform: scaleY(1); }
+@keyframes hello-sway { 0%, 100% { transform: translateY(56px) rotate(-5deg); } 50% { transform: translateY(56px) rotate(5deg); } }
+.contact .heading { position: relative; z-index: 1; }
+.scribble { position: relative; display: inline-block; }
+.scribble svg { position: absolute; left: -2%; bottom: -.22em; width: 104%; height: .4em; overflow: visible; pointer-events: none; }
+.scribble path { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset .8s ease; }
+.contact.is-hello .scribble path { stroke-dashoffset: 0; }
+.hello { position: relative; display: inline-block; padding: 18px 28px; margin: -18px -28px; }
+.hello__btn { transition: transform .3s ease, box-shadow .3s ease; }
+.hello__btn, .hello__btn:hover, .hello__btn:focus, .hello__btn:focus-visible, .hello__btn:active { outline: none; -webkit-tap-highlight-color: transparent; }
+.hello__btn:hover { transform: none; }
+.contact.is-hello .hello__btn { transform: translateY(-3px); box-shadow: 0 10px 26px color-mix(in srgb, var(--lime) 35%, transparent); }
+.hello__arrow { display: inline-block; transition: transform .3s ease; }
+.contact.is-hello .hello__arrow { transform: translateX(5px); }
+.hello__hint { position: absolute; left: calc(100% - 14px); top: -4px; font: 15px var(--mono); color: var(--lime); white-space: nowrap; transform: rotate(-8deg); opacity: 0; transition: opacity .4s ease .4s; pointer-events: none; }
+.contact.is-hello .hello__hint { opacity: 1; }
+.hello-plane { position: fixed; left: 0; top: 0; width: 42px; height: 42px; pointer-events: none; z-index: 9997; }
+@media (max-width: 600px) { .hello__hint { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .contact.is-hello .contact__hang { animation: none; }
+  .contact__hang, .contact__cord, .scribble path, .hello__btn, .hello__hint { transition: none; }
+}
