@@ -51,7 +51,7 @@ HEAD = '''<!DOCTYPE html>
 FOOT = '''  </main>
   <footer class="foot">
     <span>Designed and coded by Kruthin H Hoogar</span>
-    <span>© 2025</span>
+    <span>© 2026</span>
   </footer>
   <script src="../script.js"></script>
 </body>
