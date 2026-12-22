@@ -667,3 +667,17 @@ html, body { overflow-x: clip; }
   .contact { padding-left: 4px; padding-right: 4px; }
   .foot { padding-bottom: calc(56px + env(safe-area-inset-bottom)); gap: 6px; }
 }
+
+/* ---------- Logos, posters & more (after the three projects) ---------- */
+.more { margin-top: clamp(56px, 7vw, 96px); }
+.more__title { font-family: var(--display); font-weight: 900; font-stretch: 150%; font-size: clamp(30px, 4vw, 54px); line-height: 1; color: var(--lime); margin: 0 0 16px; }
+.more__sub { font-size: clamp(18px, 1.5vw, 21px); font-weight: 500; max-width: 760px; margin: 0 0 32px; }
+.more__grid { columns: 3; column-gap: 24px; margin-bottom: -24px; }
+.more__item { break-inside: avoid; margin: 0 0 24px; background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 14px; transition: transform .5s cubic-bezier(.22, 1, .36, 1), border-color .3s ease; }
+.more__item:hover { transform: scale(1.05); border-color: var(--lime); position: relative; z-index: 2; }
+.more__item img { width: 100%; height: auto; border-radius: 12px; cursor: zoom-in; }
+.more__item figcaption { font: 14px var(--mono); color: var(--ink-soft); margin: 14px 4px 2px; }
+.more__item figcaption span { color: var(--lime); margin-right: 8px; }
+@media (max-width: 900px) { .more__grid { columns: 2; } }
+@media (max-width: 640px) { .more__title { font-stretch: 100%; } .more__grid { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .more__item, .more__item:hover { transition: none; transform: none; } }

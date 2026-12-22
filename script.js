@@ -98,7 +98,7 @@
 
 // Artworks: click to open full screen over a blurred background, click again (or press Esc) to close.
 (function () {
-  const arts = document.querySelectorAll(".art__grid img");
+  const arts = document.querySelectorAll(".art__grid img, .more__grid img");
   if (!arts.length) return;
 
   const box = document.createElement("div");
