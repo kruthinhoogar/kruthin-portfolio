@@ -126,7 +126,7 @@ PAGES = {
     "student-app.html": dict(
         figma="https://www.figma.com/design/SVVJ6IRZcD7AsFErtqXYkl/INSTITUTION-ACTION-%E2%80%93-Student-App?node-id=0-1",
         intro="One app for a student's whole college life: results, campus updates, events and their schedule, all in one place.",
-        title="Student App", heading="STUDENT APP", num="01", kind="App design · 2025", year="2025",
+        title="Student App", heading="STUDENT APP", num="02", kind="App design · 2025", year="2025",
         platform="Mobile app",
         tools=[("Figma", "UI design and prototype"), ("Adobe Illustrator", "icons and illustrations"),
                ("Adobe Photoshop", "profile and banner images")],
@@ -153,7 +153,7 @@ PAGES = {
     "yumzo.html": dict(
         figma="https://www.figma.com/design/uZ5PX0t4yK5aBE44BkiJbu/Yumzo---Product-Detail?node-id=35-190",
         intro="A food app that makes finding and ordering a meal quick, simple and a little bit fun.",
-        title="Yumzo", heading="YUMZO", num="02", kind="Food app · App design · 2026",
+        title="Yumzo", heading="YUMZO", num="03", kind="Food app · App design · 2026",
         platform="Mobile app",
         tools=[("Figma", "UI design and prototype"), ("Adobe Photoshop", "food photo editing and background removal"),
                ("Adobe Illustrator", "Yumzo logo and icons")],
@@ -178,7 +178,7 @@ PAGES = {
     "raahi.html": dict(
         figma="https://www.figma.com/design/Veuy3TzxZtJ93GyOrtVBqK/travel-website?node-id=0-1",
         intro="A travel website for small-group journeys across India and Asia, designed to feel calm, premium and easy to plan.",
-        title="Raahi Journeys", heading="RAAHI JOURNEYS", num="03", kind="Travel website · Website design · 2026",
+        title="Raahi Journeys", heading="RAAHI JOURNEYS", num="04", kind="Travel website · Website design · 2026",
         platform="Website (desktop)", wide=True,
         tools=[("Figma", "website design and prototype"), ("Adobe Photoshop", "photo retouching and colour grading"),
                ("Adobe Lightroom", "consistent moody tones across travel photos"), ("Adobe Illustrator", "compass logo and icons")],

@@ -681,3 +681,9 @@ html, body { overflow-x: clip; }
 @media (max-width: 900px) { .more__grid { columns: 2; } }
 @media (max-width: 640px) { .more__title { font-stretch: 100%; } .more__grid { columns: 1; } }
 @media (prefers-reduced-motion: reduce) { .more__item, .more__item:hover { transition: none; transform: none; } }
+
+/* ---------- Flower shop app: printed slip ---------- */
+.row__art--slip { max-width: 300px; justify-self: center; transform: rotate(4deg); border-radius: 4px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); }
+.case__screens .case__slip { max-width: 360px; width: 100%; margin: 0; }
+.case__screens .case__slip img { border-radius: 6px; }
+.case__sample { font: 14px var(--mono); color: var(--ink-mute); margin: 0 0 48px; }
