@@ -21,7 +21,7 @@
   }
 
   document.body.classList.add("is-intro");
-  const timer = setTimeout(finish, 2500);
+  const timer = setTimeout(finish, 2900);
   intro.querySelector(".intro__skip").addEventListener("click", () => {
     clearTimeout(timer);
     finish();
